@@ -2,21 +2,36 @@
     <!-- Nome do app -->
     <string name="app_name">Receitas</string>
 
-    <!-- Tela de lista -->
+    <!-- Títulos -->
     <string name="title_recipes">Receitas</string>
-    <string name="recipe_info">%1$d min • %2$d porções</string>
+    <string name="title_detail">Detalhes</string>
+    <string name="title_favorites">Favoritos</string>
+
+    <!-- Lista -->
+    <string name="search_hint">Buscar receita</string>
+    <string name="prep_time">%1$d min</string>
+    <string name="servings_short">%1$d porções</string>
     <string name="recipe_image_description">Imagem da receita</string>
 
-    <!-- Tela de detalhes -->
-    <string name="title_detail">Detalhes</string>
-    <string name="prep_time">%1$d min</string>
-    <string name="servings">Rende %1$d porções</string>
+    <!-- Detalhes -->
     <string name="section_ingredients">Ingredientes</string>
     <string name="section_steps">Modo de preparo</string>
     <string name="tip_format">💡 Dica: %1$s</string>
-    <string name="button_favorite">Favoritar ☆</string>
-    <string name="button_favorited">Favoritado ★</string>
-    <string name="toast_favorited">%1$s adicionada aos favoritos</string>
-    <string name="toast_unfavorited">%1$s removida dos favoritos</string>
-    <string name="error_recipe_not_found">Receita não encontrada</string>
+    <string name="button_favorite">Favoritar</string>
+    <string name="button_favorited">Favoritada</string>
+
+    <!-- Ações -->
+    <string name="action_back">Voltar</string>
+    <string name="action_retry">Tentar novamente</string>
+    <string name="action_favorite">Adicionar aos favoritos</string>
+    <string name="action_unfavorite">Remover dos favoritos</string>
+
+    <!-- Estados -->
+    <string name="loading">Carregando…</string>
+    <string name="empty_recipes">Nenhuma receita cadastrada.</string>
+    <string name="empty_search">Nenhuma receita encontrada para essa busca.</string>
+    <string name="empty_favorites">Você ainda não tem favoritos.\nToque no coração de uma receita para salvá-la aqui.</string>
+    <string name="error_loading_recipes">Não foi possível carregar as receitas.</string>
+    <string name="error_loading_recipe">Não foi possível carregar a receita.</string>
+    <string name="error_recipe_not_found">Receita não encontrada.</string>
 </resources>

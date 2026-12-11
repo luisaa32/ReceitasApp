@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "name": "Brigadeiro",
+    "description": "O doce mais famoso das festas brasileiras.",
+    "prepTimeMinutes": 20,
+    "servings": 25,
+    "category": "dessert",
+    "tip": "Unte as mãos com manteiga para enrolar sem grudar.",
+    "ingredients": [
+      { "name": "Leite condensado", "quantity": "1 lata" },
+      { "name": "Chocolate em pó", "quantity": "2 colheres de sopa" },
+      { "name": "Manteiga", "quantity": "1 colher de sopa" },
+      { "name": "Chocolate granulado", "quantity": null }
+    ],
+    "steps": [
+      "Misture o leite condensado, o chocolate e a manteiga em uma panela.",
+      "Cozinhe em fogo baixo, mexendo sempre, até desgrudar do fundo.",
+      "Deixe esfriar, enrole as bolinhas e passe no granulado."
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Bolo de cenoura",
+    "description": "Bolo fofinho de cenoura com cobertura de chocolate.",
+    "prepTimeMinutes": 50,
+    "servings": 10,
+    "category": "cake",
+    "ingredients": [
+      { "name": "Cenoura média", "quantity": "3 unidades" },
+      { "name": "Ovos", "quantity": "3 unidades" },
+      { "name": "Óleo", "quantity": "1 xícara" },
+      { "name": "Açúcar", "quantity": "2 xícaras" },
+      { "name": "Farinha de trigo", "quantity": "2 xícaras" },
+      { "name": "Fermento em pó", "quantity": "1 colher de sopa" }
+    ],
+    "steps": [
+      "Bata no liquidificador a cenoura, os ovos e o óleo.",
+      "Em uma tigela, misture com o açúcar e a farinha.",
+      "Adicione o fermento e misture delicadamente.",
+      "Asse em forno médio (180 °C) por cerca de 40 minutos."
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Pão de queijo",
+    "description": "Clássico mineiro, crocante por fora e macio por dentro.",
+    "prepTimeMinutes": 40,
+    "servings": 20,
+    "category": null,
+    "tip": "Congele as bolinhas cruas e asse quando quiser.",
+    "ingredients": [
+      { "name": "Polvilho azedo", "quantity": "500 g" },
+      { "name": "Leite", "quantity": "1 xícara" },
+      { "name": "Óleo", "quantity": "1/2 xícara" },
+      { "name": "Ovos", "quantity": "2 unidades" },
+      { "name": "Queijo minas ralado", "quantity": "200 g" },
+      { "name": "Sal" }
+    ],
+    "steps": [
+      "Ferva o leite com o óleo e o sal e escalde o polvilho.",
+      "Espere amornar e acrescente os ovos e o queijo.",
+      "Sove até a massa ficar lisa e faça bolinhas.",
+      "Asse em forno a 200 °C por 25 minutos."
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Arroz carreteiro",
+    "description": "Prato gaúcho feito com arroz e carne seca.",
+    "prepTimeMinutes": 60,
+    "servings": 4,
+    "category": "meal",
+    "ingredients": [
+      { "name": "Carne seca dessalgada", "quantity": "500 g" },
+      { "name": "Arroz", "quantity": "2 xícaras" },
+      { "name": "Cebola picada", "quantity": "1 unidade" },
+      { "name": "Alho", "quantity": "2 dentes" },
+      { "name": "Cheiro-verde", "quantity": null }
+    ],
+    "steps": [
+      "Refogue a carne seca desfiada com a cebola e o alho.",
+      "Junte o arroz e refogue por mais 2 minutos.",
+      "Cubra com água quente e cozinhe até secar.",
+      "Finalize com cheiro-verde."
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Mousse de maracujá",
+    "description": "Sobremesa gelada, rápida e refrescante.",
+    "prepTimeMinutes": 15,
+    "servings": null,
+    "category": "dessert",
+    "tip": "Leve à geladeira por pelo menos 3 horas antes de servir.",
+    "ingredients": [
+      { "name": "Leite condensado", "quantity": "1 lata" },
+      { "name": "Creme de leite", "quantity": "1 caixa" },
+      { "name": "Suco concentrado de maracujá", "quantity": "1 lata (medida do leite condensado)" }
+    ],
+    "steps": [
+      "Bata todos os ingredientes no liquidificador por 3 minutos.",
+      "Despeje em uma travessa e leve à geladeira."
+    ]
+  }
+]

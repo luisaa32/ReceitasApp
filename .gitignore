@@ -7,6 +7,11 @@
 /captures
 .kotlin
 
+# Credenciais e configurações locais: NUNCA versionar
+secrets.properties
+*.keystore
+*.jks
+.env
+
 # Project exclude paths
 /app/build/
-/app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/

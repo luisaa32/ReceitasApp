@@ -1,9 +1,4 @@
 <resources>
-    <!-- Tema com ActionBar (necessária para o botão de voltar) -->
-    <style name="Theme.Receitas" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryVariant">@color/primary</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/primary</item>
-    </style>
+    <!-- Tema da janela apenas (sem ActionBar). As cores da interface vêm do tema Compose (ReceitasTheme). -->
+    <style name="Theme.Receitas" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>

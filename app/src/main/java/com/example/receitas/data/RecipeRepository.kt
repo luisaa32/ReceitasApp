@@ -1,125 +1,97 @@
 package com.example.receitas.data
 
-import com.example.receitas.R
-import com.example.receitas.model.Ingredient
+import android.content.Context
+import com.example.receitas.model.FavoritesData
 import com.example.receitas.model.Recipe
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import java.io.File
 
-// Repositório com dados simulados (mock) em memória: sem API e sem banco de dados.
-// "object" cria uma única instância (singleton) acessível de qualquer tela.
-object RecipeRepository {
+/**
+ * Fonte única de dados do app.
+ *
+ * - As receitas ficam em `assets/recipes.json` e são lidas e desserializadas com kotlinx.serialization.
+ * - Os favoritos são serializados em JSON e salvos no armazenamento interno do app (`favorites.json`).
+ *
+ * Toda leitura/escrita de arquivo é feita em funções `suspend`, rodando em [Dispatchers.IO]
+ * para não travar a thread principal (interface).
+ */
+class RecipeRepository(
+    private val context: Context,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+) {
 
-    private val recipes = listOf(
-        Recipe(
-            id = 1,
-            name = "Brigadeiro",
-            description = "O doce mais famoso das festas brasileiras.",
-            prepTimeMinutes = 20,
-            servings = 25,
-            imageRes = R.drawable.ic_recipe_dessert,
-            tip = "Unte as mãos com manteiga para enrolar sem grudar.",
-            ingredients = listOf(
-                Ingredient("Leite condensado", "1 lata"),
-                Ingredient("Chocolate em pó", "2 colheres de sopa"),
-                Ingredient("Manteiga", "1 colher de sopa"),
-                Ingredient("Chocolate granulado", null) // sem quantidade: "a gosto"
-            ),
-            steps = listOf(
-                "Misture o leite condensado, o chocolate e a manteiga em uma panela.",
-                "Cozinhe em fogo baixo, mexendo sempre, até desgrudar do fundo.",
-                "Deixe esfriar, enrole as bolinhas e passe no granulado."
-            )
-        ),
-        Recipe(
-            id = 2,
-            name = "Bolo de cenoura",
-            description = "Bolo fofinho de cenoura com cobertura de chocolate.",
-            prepTimeMinutes = 50,
-            servings = 10,
-            imageRes = R.drawable.ic_recipe_cake,
-            tip = null, // sem dica: a seção ficará escondida
-            ingredients = listOf(
-                Ingredient("Cenoura média", "3 unidades"),
-                Ingredient("Ovos", "3 unidades"),
-                Ingredient("Óleo", "1 xícara"),
-                Ingredient("Açúcar", "2 xícaras"),
-                Ingredient("Farinha de trigo", "2 xícaras"),
-                Ingredient("Fermento em pó", "1 colher de sopa")
-            ),
-            steps = listOf(
-                "Bata no liquidificador a cenoura, os ovos e o óleo.",
-                "Em uma tigela, misture com o açúcar e a farinha.",
-                "Adicione o fermento e misture delicadamente.",
-                "Asse em forno médio (180 °C) por cerca de 40 minutos."
-            )
-        ),
-        Recipe(
-            id = 3,
-            name = "Pão de queijo",
-            description = "Clássico mineiro, crocante por fora e macio por dentro.",
-            prepTimeMinutes = 40,
-            servings = 20,
-            imageRes = null, // sem imagem: será exibida a imagem padrão
-            tip = "Congele as bolinhas cruas e asse quando quiser.",
-            ingredients = listOf(
-                Ingredient("Polvilho azedo", "500 g"),
-                Ingredient("Leite", "1 xícara"),
-                Ingredient("Óleo", "1/2 xícara"),
-                Ingredient("Ovos", "2 unidades"),
-                Ingredient("Queijo minas ralado", "200 g"),
-                Ingredient("Sal", null)
-            ),
-            steps = listOf(
-                "Ferva o leite com o óleo e o sal e escalde o polvilho.",
-                "Espere amornar e acrescente os ovos e o queijo.",
-                "Sove até a massa ficar lisa e faça bolinhas.",
-                "Asse em forno a 200 °C por 25 minutos."
-            )
-        ),
-        Recipe(
-            id = 4,
-            name = "Arroz carreteiro",
-            description = "Prato gaúcho feito com arroz e carne seca.",
-            prepTimeMinutes = 60,
-            servings = 4,
-            imageRes = R.drawable.ic_recipe_meal,
-            tip = null, // sem dica
-            ingredients = listOf(
-                Ingredient("Carne seca dessalgada", "500 g"),
-                Ingredient("Arroz", "2 xícaras"),
-                Ingredient("Cebola picada", "1 unidade"),
-                Ingredient("Alho", "2 dentes"),
-                Ingredient("Cheiro-verde", null)
-            ),
-            steps = listOf(
-                "Refogue a carne seca desfiada com a cebola e o alho.",
-                "Junte o arroz e refogue por mais 2 minutos.",
-                "Cubra com água quente e cozinhe até secar.",
-                "Finalize com cheiro-verde."
-            )
-        ),
-        Recipe(
-            id = 5,
-            name = "Mousse de maracujá",
-            description = "Sobremesa gelada, rápida e refrescante.",
-            prepTimeMinutes = 15,
-            servings = 6,
-            imageRes = R.drawable.ic_recipe_dessert,
-            tip = "Leve à geladeira por pelo menos 3 horas antes de servir.",
-            ingredients = listOf(
-                Ingredient("Leite condensado", "1 lata"),
-                Ingredient("Creme de leite", "1 caixa"),
-                Ingredient("Suco concentrado de maracujá", "1 lata (medida do leite condensado)")
-            ),
-            steps = listOf(
-                "Bata todos os ingredientes no liquidificador por 3 minutos.",
-                "Despeje em uma travessa e leve à geladeira."
-            )
-        )
-    )
+    // Configuração do JSON: ignora campos desconhecidos e aceita valores ausentes.
+    private val json = Json {
+        ignoreUnknownKeys = true
+        prettyPrint = true
+    }
 
-    // Retorna todas as receitas
-    fun getAll(): List<Recipe> = recipes
+    // Cache em memória: depois da primeira leitura não é preciso ler o arquivo de novo.
+    private var cachedRecipes: List<Recipe>? = null
+    private val cacheMutex = Mutex()
 
-    // Busca uma receita pelo id; retorna null se não encontrar
-    fun getById(id: Int): Recipe? = recipes.find { it.id == id }
+    private val favoritesFile: File get() = File(context.filesDir, FAVORITES_FILE)
+
+    // Ids das receitas favoritas, observados pelas telas.
+    private val _favoriteIds = MutableStateFlow<Set<Int>>(emptySet())
+    val favoriteIds: StateFlow<Set<Int>> = _favoriteIds.asStateFlow()
+    private var favoritesLoaded = false
+
+    /** Carrega todas as receitas (operação assíncrona). Lança exceção se o arquivo for inválido. */
+    suspend fun getRecipes(): List<Recipe> = cacheMutex.withLock {
+        cachedRecipes ?: withContext(ioDispatcher) {
+            // Pequeno atraso para simular uma fonte remota e deixar o estado de carregamento visível.
+            delay(LOADING_DELAY_MS)
+            val text = context.assets.open(RECIPES_FILE).bufferedReader().use { it.readText() }
+            json.decodeFromString<List<Recipe>>(text)
+        }.also { cachedRecipes = it }
+    }
+
+    /** Busca uma receita pelo id; retorna null se não existir. */
+    suspend fun getRecipe(id: Int): Recipe? = getRecipes().find { it.id == id }
+
+    /** Lê os favoritos salvos (só na primeira chamada). */
+    suspend fun loadFavorites() {
+        if (favoritesLoaded) return
+        val ids = withContext(ioDispatcher) {
+            val file = favoritesFile
+            if (!file.exists()) {
+                emptySet()
+            } else {
+                // Se o arquivo estiver corrompido, começa com a lista vazia em vez de quebrar o app.
+                runCatching { json.decodeFromString<FavoritesData>(file.readText()).recipeIds }
+                    .getOrDefault(emptySet())
+            }
+        }
+        _favoriteIds.value = ids
+        favoritesLoaded = true
+    }
+
+    /** Marca/desmarca uma receita como favorita e salva no arquivo. */
+    suspend fun toggleFavorite(recipeId: Int) {
+        loadFavorites() // garante que os favoritos salvos já foram lidos antes de alterar
+        _favoriteIds.update { current ->
+            if (recipeId in current) current - recipeId else current + recipeId
+        }
+        val data = FavoritesData(_favoriteIds.value)
+        withContext(ioDispatcher) {
+            favoritesFile.writeText(json.encodeToString(FavoritesData.serializer(), data))
+        }
+    }
+
+    private companion object {
+        const val RECIPES_FILE = "recipes.json"
+        const val FAVORITES_FILE = "favorites.json"
+        const val LOADING_DELAY_MS = 1_000L
+    }
 }
