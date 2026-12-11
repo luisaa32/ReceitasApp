@@ -19,31 +19,9 @@ As três telas são composables dentro de uma única `Activity` (`MainActivity`)
 - Emulador ou aparelho com **Android 7.0 (API 24)** ou superior.
 - O app **não usa chaves de API, senhas nem internet**. Não há nenhum arquivo de configuração local para criar.
 
-## Como compilar e executar
-
-### Pelo Android Studio
-
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/luisaa32/ReceitasApp.git
-   ```
-2. No Android Studio, abra a pasta `ReceitasApp` com **File > Open**.
-3. Espere o *Gradle Sync* terminar. Se o Android Studio pedir para instalar o SDK 37, aceite.
-4. Escolha um emulador ou aparelho e clique em **Run ▶** (configuração `app`).
-
-### Pela linha de comando
-
-```bash
-./gradlew assembleDebug          # gera app/build/outputs/apk/debug/app-debug.apk
-./gradlew installDebug           # instala no emulador/aparelho conectado
-```
-
-No Windows, use `gradlew.bat` no lugar de `./gradlew`.
-Se o Gradle não encontrar o SDK, crie um arquivo `local.properties` na raiz com `sdk.dir=CAMINHO_DO_SEU_ANDROID_SDK`. O Android Studio cria esse arquivo sozinho.
 
 ## Arquitetura
 
-```
 app/src/main/
 ├── assets/recipes.json            # dados das receitas (JSON)
 └── java/com/example/receitas/
@@ -61,7 +39,7 @@ app/src/main/
         ├── detail/                # tela + ViewModel dos detalhes
         ├── favorites/             # tela + ViewModel dos favoritos
         └── theme/                 # tema Material 3
-```
+
 
 O fluxo é **Tela (Compose) → ViewModel → Repositório**.
 As telas só desenham o `uiState` exposto pelo ViewModel (`StateFlow`) e repassam as ações do usuário (buscar, favoritar, tentar novamente) para ele.
